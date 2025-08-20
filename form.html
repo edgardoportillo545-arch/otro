@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Citas</title>
+<style>
+ body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.7s;
+  }
+  .center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100vw;
+    position: absolute;
+    top: 0; left: 0;
+    background: transparent;
+    z-index: 2;
+    transition: opacity 0.5s;
+  }
+  .stethoscope-img {
+    width: 180px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px #0002;
+    border-radius: 50%;
+    background: #fff;
+    padding: 18px;
+    animation: pulse 2s infinite;
+  }
+  .stethoscope-img:hover {
+    transform: scale(1.07) rotate(-3deg);
+    box-shadow: 0 16px 40px #0003;
+    animation: none;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.08);}
+    100% { transform: scale(1);}
+  }
+  .stethoscope-text {
+    color: #2d3a4a;
+    font-size: 1.3rem;
+    margin-top: 22px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+    opacity: 0.85;
+  }
+  .form-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 340px;
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px 0 rgba(60,60,90,0.13), 0 1.5px 0 #fff inset;
+    padding: 38px 32px 28px 32px;
+    animation: fadeInUp 0.7s;
+    position: relative;
+    z-index: 3;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+  .form-container h2 {
+    text-align: center;
+    color: #1a2a3a;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .form-container label {
+    display: block;
+    margin-top: 12px;
+    color: #2d3a4a;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    font-size: 1rem;
+    margin-bottom: 3px;
+  }
+  .form-container input, 
+  .form-container select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e0eafc;
+    background: #f7fafd;
+    font-size: 1rem;
+    color: #222;
+    margin-bottom: 2px;
+    transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+    outline: none;
+    box-shadow: 0 1.5px 6px rgba(106,17,203,0.06), 0 1px 0 #fff inset;
+  }
+  .form-container input:focus, 
+  .form-container select:focus {
+    box-shadow: 0 0 8px #a1c4fd, 0 1.5px 6px rgba(106,17,203,0.08);
+    border: 1.5px solid #2575fc;
+    background: #f0f6ff;
+  }
+  .form-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 22px;
+    background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.08rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 12px #a1c4fd44, 0 1.5px 0 #fff inset;
+    transition: background 0.3s, transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 6px #2575fc55;
+  }
+  .form-container button:hover {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 20px #6a11cb33, 0 1.5px 0 #fff inset;
+  }
+  .form-container .form-footer {
+    margin-top: 18px;
+    text-align: center;
+    color: #6a11cb;
+    font-size: 0.98rem;
+    opacity: 0.8;
+  }
+  /* Responsive para tablets y celulares */
+  @media (max-width: 700px) {
+    .form-container {
+      max-width: 98vw;
+      min-width: 0;
+      padding: 12vw 2vw 12vw 2vw;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px #0001;
+    }
+    .form-container h2 {
+      font-size: 1.1rem;
+    }
+    .form-container label {
+      font-size: 0.97rem;
+    }
+    .form-container input,
+    .form-container select {
+      font-size: 0.97rem;
+      padding: 8px 8px;
+    }
+    .form-container button {
+      font-size: 0.97rem;
+      padding: 10px;
+    }
+    .center-content {
+      padding: 0;
+      min-height: 100vh;
+      width: 100vw;
+    }
+  }
+  @media (max-width: 500px) {
+    .form-container {
+      padding: 18px 6vw 18px 6vw;
+      min-width: 0;
+      max-width: 98vw;
+    }
+    .form-container h2 {
+      font-size: 1.1rem;
+    }
+    .form-container label {
+      font-size: 0.97rem;
+    }
+    .form-container input,
+    .form-container select {
+      font-size: 0.97rem;
+      padding: 8px 8px;
+    }
+    .form-container button {
+      font-size: 0.97rem;
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="center-content" id="stethoscope-section">
+  <img class="stethoscope-img" src="img/cita-removebg-preview.png" alt="Estetoscopio" id="stethoscope-img">
+  <div class="stethoscope-text">
+    Haz clic<br>para agendar tu cita
+  </div>
+</div>
+
+<div class="form-container" id="formulario-cita">
+  <h2>Agendar Cita Médica</h2>
+  <form id="cita-form" autocomplete="off">
+    <label for="nombre">Nombre del paciente</label>
+    <input type="text" name="nombre" id="nombre" required>
+
+    <label for="correo">Correo electrónico</label>
+    <input type="email" name="correo" id="correo" required>
+
+    <label for="hospital">Hospital</label>
+    <select name="hospital" id="hospital" required>
+      <option value="">Seleccione un hospital</option>
+      <option value="viera">Hospital Viera</option>
+      <option value="escuela">Hospital Escuela</option>
+      <option value="san-felipe">Hospital San Felipe</option>
+      <option value="ihss">IHSS</option>
+      <option value="ihss">Hospital Psiquiatrico Mario Mendoza</option>
+        <option value="ihss">Centro Urologico Hondureño (CUH)</option>
+          <option value="ihss">Hospital Infantil Privado (HIP)</option>
+            <option value="ihss">Honduras Medical Center</option>
+              <option value="ihss">Hospital Nacional del Torax</option>
+                <option value="ihss">Hospital Santa Lucia</option>
+                  <option value="ihss">Hospital y clinicas Sn Jorge</option>
+                    <option value="ihss">Hospital Medicasa</option>
+                      <option value="ihss">Hospital del OJO</option>
+                        <option value="ihss">Hospital Maria</option>
+                          <option value="ihss">Hospital Santa Rosita</option>
+                            <option value="ihss">HOSPIMED</option>
+                              <option value="ihss">DIME</option>
+                                <option value="ihss">Traumacentro</option>
+                                  <option value="ihss">Centro Oncologico Hondureño</option>
+                                    <option value="ihss">Mater Dei</option>
+    </select>
+
+    <label for="fecha">Fecha</label>
+    <input type="date" name="fecha" id="fecha" required>
+
+    <label for="hora">Hora</label>
+    <input type="time" name="hora" id="hora" required>
+
+    <label for="especialidad">Especialidad</label>
+    <select name="especialidad" id="especialidad" required>
+      <option value="">Seleccione una especialidad</option>
+      <option value="medicina-general">Medicina General</option>
+      <option value="pediatria">Pediatría</option>
+      <option value="ginecologia">Ginecología</option>
+      <option value="nefrologia">Nefrología</option>
+      <option value="medicina-interna">Medicina Interna</option>
+      <option value="oftalmologia">Oftalmología</option>
+      <option value="oncologia">Oncología</option>
+      <option value="traumatologia">Traumatología</option>
+      <option value="traumatologia">cirugia plastica</option>
+      <option value="traumatologia">Infectologia</option>
+      <option value="traumatologia">Reproduccion Humana</option>
+      <option value="traumatologia">Coloproctologia</option>
+      <option value="traumatologia">Neonatologia</option>
+      <option value="traumatologia">Hemodialisis</option>
+      <option value="traumatologia">Patologia</option>
+      <option value="traumatologia">Pediatria de subespecialidades</option>
+      <option value="traumatologia">Nutricion Infantil</option>
+      <option value="traumatologia">Terapias Ocupacionales</option>
+      <option value="traumatologia">Odontopediatria</option>
+      <option value="traumatologia">Medicina Fisica y reabilitacion</option>
+      <option value="traumatologia">Centro Hemodinamia</option>
+      <option value="traumatologia">Oculplastica</option>
+      <option value="traumatologia">Glaucoma</option>
+      <option value="traumatologia">Retina y Vitreo</option>
+      <option value="traumatologia">Cornea</option>
+      <option value="traumatologia">Otorrinolaringologia</option>
+      <option value="traumatologia">Odontologia</option>
+      <option value="traumatologia">Psiquiatria</option>
+      <option value="traumatologia">Neurologia</option>
+      <option value="traumatologia">Ortopedia</option>
+      <option value="traumatologia">Traumatologia</option>
+      <option value="traumatologia">Cardiologia</option>
+      <option value="traumatologia">Urologia</option>
+      <option value="traumatologia">Gastroenterologia</option>
+      <option value="traumatologia">Alergologia</option>
+      <option value="traumatologia">Tisiologia</option>
+      <option value="traumatologia">Medicina del sueño</option>
+      <option value="traumatologia">Endocrinologia</option>
+      <option value="traumatologia">Rehabilitacion Visual</option>
+      <option value="traumatologia">Cirugia de Torax</option>
+    </select>
+    <button type="button" id="guardar-cita">Guardar Cita</button>
+  </form>
+  <div class="form-footer">
+    <span>Tu información es confidencial y segura.</span>
+  </div>
+</div>
+
+<script>
+  // Mostrar formulario al hacer clic en el estetoscopio
+  document.getElementById('stethoscope-img').onclick = function() {
+    document.getElementById('stethoscope-section').style.opacity = 0;
+    setTimeout(function() {
+      document.getElementById('stethoscope-section').style.display = 'none';
+      document.getElementById('formulario-cita').style.display = 'flex';
+    }, 400);
+  };
+
+  // Enviar datos por AJAX a PHP
+  document.getElementById('guardar-cita').onclick = function() {
+    const form = document.getElementById('cita-form');
+    const datos = new FormData(form);
+
+    fetch('guardar_cita.php', {
+      method: 'POST',
+      body: datos
+    })
+    .then(res => res.text())
+    .then(resp => {
+      if (resp.trim() === "ok") {
+        window.location.href = "index.html";
+      } else {
+        alert("Error: " + resp); // 👈 para depuración
+        window.location.href = "error.html";
+      }
+    })
+    .catch(err => {
+      alert("Error de conexión: " + err);
+      window.location.href = "error.html";
+    });
+  };
+</script>
+
+</body>
+</html>

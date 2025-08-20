@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIERA Honduras</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  
+</head>
+<body>
+  <div class="hamb-header">
+    <div class="hamb-logo">Viera</div>
+   <button class="btn-3d-inicio" onclick="location.href='index.html'">Inicio</button>
+  </div>
+  <section id="inicio" class="hero">
+    <h1>Hospital y clinicas Viera</h1>
+    <p>Atención médica de calidad al servicio de Honduras</p>
+  </section>
+
+  <!-- Carrusel compacto con especialidades y mapas -->
+<div class="carrusel" id="carrusel-especialidades" style="max-width: 1200px; margin: 32px auto 0 auto;">
+  <button class="carrusel-btn prev carrusel-btn-especial" onclick="moverCarruselEspecial(-1)">&#10094;</button>
+  <div class="carrusel-container" style="display: flex; gap: 24px; justify-content: center; align-items: stretch;">
+
+    <!-- Medicina General -->
+    <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex:1; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+      <div style="width:100%; aspect-ratio: 1.5/1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.282639713868!2d-86.7585!3d15.7835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0000000000000000%3A0x0000000000000000!2sHospital%20Central%20Viera!5e0!3m2!1ses!2shn!4v0000000000000!5m2!1ses!2shn"
+          width="100%"
+          height="140"
+          style="border:0; min-width:180px; border-radius:10px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Medicina General - Hospital Central Viera</h3>
+    </div>
+
+    <!-- Pediatría -->
+    <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex:1; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+      <div style="width:100%; aspect-ratio: 1.5/1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.380944561371!2d-86.7590!3d15.7840!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0000000000000000%3A0x0000000000000000!2sCl%C3%ADnica%20Pedi%C3%A1trica%20Viera!5e0!3m2!1ses!2shn!4v0000000000000!5m2!1ses!2shn"
+          width="100%"
+          height="140"
+          style="border:0; min-width:180px; border-radius:10px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Pediatría - Clínica Pediátrica Viera</h3>
+    </div>
+
+    <!-- Ginecología y Obstetricia -->
+    <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex:1; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+      <div style="width:100%; aspect-ratio: 1.5/1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.408123289039!2d-86.7575!3d15.7830!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0000000000000000%3A0x0000000000000000!2sUnidad%20Materno%20Femenina%20Viera!5e0!3m2!1ses!2shn!4v0000000000000!5m2!1ses!2shn"
+          width="100%"
+          height="140"
+          style="border:0; min-width:180px; border-radius:10px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Ginecología y Obstetricia - Unidad Materno Femenina Viera</h3>
+    </div>
+
+  </div>
+  <button class="carrusel-btn next carrusel-btn-especial" onclick="moverCarruselEspecial(1)">&#10095;</button>
+</div>
+
+<script>
+  // Función para mover el carrusel a la izquierda o derecha
+  function moverCarruselEspecial(direccion) {
+    const contenedor = document.querySelector('#carrusel-especialidades .carrusel-container');
+    const anchoSlide = contenedor.querySelector('.carrusel-slide').offsetWidth + 24; // ancho + gap
+    contenedor.scrollBy({ left: direccion * anchoSlide, behavior: 'smooth' });
+  }
+</script>
+
+
+
+
+
+
+
+  <script>
+// Carrusel horizontal: muestra todas las ubicaciones a la vez en desktop, solo una en móvil
+function ajustarCarruselUbicaciones() {
+  const container = document.querySelector('#carrusel-ubicaciones .carrusel-container');
+  const slides = document.querySelectorAll('#carrusel-ubicaciones .carrusel-slide');
+  if (window.innerWidth < 700) {
+    slides.forEach((slide, i) => {
+      slide.style.display = 'none';
+    });
+    let carruselIndexUbicaciones = 0;
+    function mostrarSlideUbicaciones(n) {
+      carruselIndexUbicaciones = (n + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.style.display = (i === carruselIndexUbicaciones) ? 'flex' : 'none';
+      });
+    }
+    window.moverCarruselUbicaciones = function(dir) {
+      mostrarSlideUbicaciones(carruselIndexUbicaciones + dir);
+    };
+    mostrarSlideUbicaciones(0);
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'block');
+  } else {
+    slides.forEach(slide => slide.style.display = 'flex');
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'none');
+  }
+}
+window.addEventListener('DOMContentLoaded', ajustarCarruselUbicaciones);
+window.addEventListener('resize', ajustarCarruselUbicaciones);
+
+const especialidadesInfo = {
+  "Medicina General": {
+    desc: "Atención básica y prevención.",
+    req: "Disponible 24/7 para emergencias."
+  },
+  "Emergencias 24/7r": {
+    desc: "Atención inmediata para situaciones urgentes y críticas en cualquier momento.",
+    req: "Acceso directo sin cita previa."
+  },
+  "Pediatría": {
+    desc: "Atención médica especializada para la salud infantil.",
+    req: "Consultas y seguimiento pediátrico."
+  },
+  "Ginecología": {
+    desc: "Control prenatal, parto y postparto. Atención integral a la salud femenina.",
+    req: "Cita previa y estudios médicos recientes."
+  },
+  "Cirugía": {
+    desc: "Procedimientos quirúrgicos programados y de urgencia.",
+    req: "Evaluación prequirúrgica y preparación hospitalaria."
+  },
+  "Odontología": {
+    desc: "Atención dental integral, incluyendo diagnóstico y tratamiento.",
+    req: "Cita previa y evaluación dental."
+  },
+  "Medicina Física y Rehabilitacióna": {
+    desc: "Terapias para recuperación motriz y funcional tras lesiones, cirugías o enfermedades.",
+    req: "Referencia médica y evaluación inicial."
+  },
+  "Laboratorio Clínico Viera": {
+    desc: "Análisis de sangre, orina y otros fluidos para diagnóstico médico.",
+    req: "Solicitar estudios con orden médica."
+  },
+  "Farmacia": {
+    desc: "Dispensación de medicamentos con asesoramiento farmacéutico en sitio.",
+    req: "Receta médica o indicación del personal de salud."
+  },
+  "Radiología e Imagenología": {
+    desc: "Estudios diagnósticos como rayos X, ultrasonidos y otros para evaluar condiciones internas.",
+    req: "Orden médica y cita previa."
+  },
+  "Centro de Hemodinamia – CEDICAR": {
+    desc: "Evaluación y tratamiento de enfermedades cardiovasculares por cateterismo e intervencionismo.",
+    req: "Referencia cardiológica y estudios previos."
+  },
+  "Endoscopiaa": {
+    desc: "Estudios diagnósticos mínimamente invasivos mediante cámaras en tractos digestivo y respiratorio.",
+    req: "Orden médica y preparación específica."
+  },
+  "Planes médicos prepagados": {
+    desc: "Cobertura médica a través de seguros nacionales e internacionales, con convenios establecidos.",
+    req: "Afiliación y vigencia de póliza."
+  },
+  "Maternidad, Labor y Parto": {
+    desc: "Atención integral a la madre y recién nacido, desde el trabajo de parto hasta el postparto.",
+    req: "Cita previa y seguimiento obstétrico."
+  },
+  "Maternidad": {
+    desc: "atencion a las embarazadas y mujeres en pleno embarazo.",
+      req: "Ingreso hospitalario y evaluación médica constante."
+  },
+  "Cuidados Intensivos (UCI)": {
+    desc: "Unidad especializada para pacientes críticos que requieren monitoreo y soporte vital continuo.",
+    req: "Ingreso hospitalario y evaluación médica constante."
+  },
+  "Hospitalización": {
+    desc: "Servicio de internamiento con atención médica y de enfermería personalizada.",
+    req: "Ingreso hospitalario con seguimiento clínico."
+  },
+  "Oftalmologia": {
+    desc: "Tratamientos y intervenciones a nivel oftalmológico.",
+    req: "Evaluación oftalmológica previa."
+  },
+  "Endocrinologia": {
+    desc: "Especialidad que trata los trastornos hormonales y de las glándulas endocrinas.",
+    req: "Referencia médica y estudios hormonales."
+  },
+  "Anestesiologia": {
+    desc: "Tratamiento y manejo anestésico a niveles cerebrales para procedimientos quirúrgicos.",
+    req: "Evaluación preanestésica."
+  },
+  "Nefrología": {
+    desc: "Diagnóstico y tratamiento de afecciones del riñón e insuficiencia renal.",
+    req: "Referencia médica y estudios de función renal."
+  },
+  "Neurología y Neurocirugía manejo de enfermedades del sistema nervioso y procedimientos quirúrgicos": {
+    desc: "Manejo de enfermedades del sistema nervioso y procedimientos quirúrgicos.",
+    req: "Evaluación neurológica y estudios complementarios."
+  },
+  "Quirófanos": {
+    desc: "Diagnóstico y tratamiento del sistema urinario y reproductor masculino.",
+    req: "Referencia médica y exámenes urológicos."
+  },
+   "Nefrología afecciones del riñón y tratamiento de insuficiencia renal": {
+    desc: "Diagnóstico y tratamiento del sistema sobre los riñones.",
+    req: "Referencia médica y exámenes urológicos."
+  }
+};
+// Mostrar post-it bonito sobre la tarjeta al dar clic en Info
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#especialidades .card button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      // Cerrar otros post-its
+      document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+      const card = btn.closest('.card');
+      const title = card.querySelector('h3').textContent.trim();
+      const info = especialidadesInfo[title];
+      const tooltip = card.querySelector('.card-tooltip');
+      if (info && tooltip) {
+        tooltip.innerHTML = `<span class="close-postit" style="position:absolute;top:7px;right:13px;font-size:1.2em;cursor:pointer;font-weight:bold;">&times;</span><b>${info.desc}</b><br><br><span style='font-size:0.98em;'>${info.req}</span>`;
+        tooltip.classList.add('active');
+        // Cerrar al dar clic en la X
+        tooltip.querySelector('.close-postit').onclick = function(ev) {
+          tooltip.classList.remove('active');
+          ev.stopPropagation();
+        };
+      }
+    });
+  });
+  // Cerrar post-it al hacer clic fuera
+  document.addEventListener('click', function(e) {
+    document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+  });
+});
+</script>
+  <section id="especialidades">
+    <h2>Especialidades Médicas</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUewodpk8HlsLhHP3dmuc6o0sAEkPEYGxJyQ&s" alt="Medicina General">
+        <h3>Emergencias 24/7r</h3>
+        <p>Atención básica y prevención.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLH3-I5CLB5p1R-xtfqOuQMdfAMybyJx6AMg&s" alt="Pediatría">
+        <h3>Quirófanos</h3>
+        <p>SEspacios equipados para cirugías programadas y de urgencia, con estándares de esterilización.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="data:image/jpeg;base64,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" alt="Ginecología">
+        <h3>Cuidados Intensivos (UCI)</h3>
+        <p>Unidad especializada para pacientes críticos que requieren monitoreo y soporte vital continuo.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://cdn.euroinnova.edu.es/img/subidasEditor/copia%20de%20disen%CC%83o%20sin%20ti%CC%81tulo%20-%202021-06-18t100446-1624003510.101" alt="Cirugía">
+        <h3>Hospitalización</h3>
+        <p>Servicio de internamiento con atención médica y de enfermería personalizada </p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6518GwydOhF8u7eNNk5GkC3pki5zO_WH2fQ&s" alt="Odontología">
+        <h3>Maternidad, Labor y Parto</h3>
+        <p>Atención integral a la madre y recién nacido, desde el trabajo de parto hasta el postparto.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuHqzhyaAbnuBXAS-tbRw4xb35105Vb_AdEQ&s alt="Laboratorio">
+        <h3>Medicina Física y Rehabilitacióna</h3>
+        <p>Terapias para recuperación motriz y funcional tras lesiones, cirugías o enfermedades .</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNFBKllzOU-lNDvhLJFhNSm41EfPfQIx0iig&s" alt="Odontología">
+        <h3>Laboratorio Clínico Viera</h3>
+        <p>Análisis de sangre, orina y otros fluidos para diagnóstico médico </p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://media.istockphoto.com/id/1036131880/es/foto/operaciones-de-la-farmacia-eficiente-gracias-al-trabajo-en-equipo.jpg?s=612x612&w=0&k=20&c=rkp4H_bnvwET53eIhLZtOcziqkQDU--pPkGMKE43JYc=" alt="Odontología">
+        <h3>Farmacia</h3>
+        <p>Dispensación de medicamentos con asesoramiento farmacéutico en sitio .</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://media.istockphoto.com/id/1778188472/es/foto/m%C3%A9dico-examinando-im%C3%A1genes-de-rayos-x-en-la-sala-de-control-de-resonancia-magn%C3%A9tica.jpg?s=612x612&w=0&k=20&c=mxc-5Rmc5HhKRf5MKKo2HcjXMoQy-d6gtNyOcS38L9c=" alt="Odontología">
+        <h3>Radiología e Imagenología</h3>
+        <p>Estudios de diagnóstico como rayos X, ultrasonidos, y otros para evaluar condiciones internas</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://doctorshospital.mx/wp-content/uploads/2020/01/CARDIOLOGIA-2_fondo.jpg" alt="Odontología">
+        <h3>Centro de Hemodinamia – CEDICAR</h3>
+        <p>Evaluación y tratamiento de enfermedades cardiovasculares por cateterismo e intervencionismo.</p>
+        <button>Info</button>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW1vz7BxCxxA8SrqVGGfNLCsEY1qO0KYWMvw&s" alt="Odontología">
+        <h3>Endoscopiaa</h3>
+        <p>Estudios diagnósticos mínimamente invasivos mediante cámaras en tractos digestivo y respiratorio</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEnD_nbDx-ws6rP4IUmkQ2Da9j0xAMsszcow&s" alt="Odontología">
+        <h3>Planes médicos prepagados</h3>
+        <p>Cobertura médica a través de seguros nacionales e internacionales, con convenios establecidos</p>
+        <button>Info</button>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCpHXv2fn3BGbemVA8Ek-95FCES3YYWYrWXg&s" alt="Cirugía">
+        <h3>Maternidad</h3>
+        <p>Control prenatal, parto y postparto.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.JI2-bDwEaO4Q-zFT5lf5ywHaEI?w=303&h=180&c=7&r=0&o=5&pid=1.7" alt="Cirugía">
+        <h3>Oftalmologia</h3>
+        <p>Tratamientos y intervenciones a nivel oftalmologico.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.oWY4EqE4RhYE3wbCrrSxTgHaEK?w=326&h=183&c=7&r=0&o=7&pid=1.7&rm=3" alt="Cirugía">
+        <h3>Endocrinologia</h3>
+        <p>Especialidad que trata los transtornos hormonales y de las glandulas endocrinas.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://centromedicoabc.com/storage/2024/08/Medico-anestesiologo-suministrando.webp" alt="Cirugía">
+        <h3>Anestesiologia</h3>
+        <p>Tratamieno a niveles cerebrales.</p>
+        <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm0QRp3GqQgq3meB2dkDwU4zR7AFhtq7MFCw&s" alt="Cirugía">
+        <h3>Nefrología </h3>
+        <p>afecciones del riñón y tratamiento de insuficiencia renal.</p>
+           <button>Info</button>
+        <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRndw194jYReq8rS5jglDrfJWD4DKB3D9KM7Q&s" alt="Cirugía">
+        <h3>Neurología y Neurocirugía manejo de enfermedades del sistema nervioso y procedimientos quirúrgicos</h3>
+        <p>enfermedades graves o avanzadas en distintos lugares.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdjZO6je5Hzxw9YRojGUNjP8sL-5pmHp0GeQ&s" alt="Cirugía">
+        <h3>Nefrología afecciones del riñón y tratamiento de insuficiencia renal</h3>
+        <p>diagnóstico y tratamiento del sistema urinario y reproductor masculino.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      
+    </div>
+  </section>
+
+  
+  <section id="sedes">
+    <h2>Sedes del VIERA</h2>
+    <div class="sede">
+      <h3>Tegucigalpa</h3>
+      <p><strong>Dirección:</strong> Barrio La Ronda, Avenida Cristóbal Colón. </p>
+      <p><strong>Teléfono:</strong> (504) 2232-2060</p>
+    </div>
+    
+  </section>
+  <footer>
+    
+    <p>&copy; 2025 VIERA Honduras</p>
+  </footer>
+   
+</body>
+</html>

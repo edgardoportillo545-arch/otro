@@ -1,0 +1,272 @@
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUH Honduras</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  
+  
+</head>
+<body>
+  <div class="hamb-header">
+    <div class="hamb-logo">CUH</div>
+    <button class="btn-3d-inicio" onclick="location.href='index.html'">Inicio</button>
+  </div>
+  <section id="inicio" class="hero">
+    <h1>Hospital y Centro Urologico Hondureño CUH</h1>
+    <p>Atención médica de calidad al servicio de Honduras</p>
+  </section>
+<!-- Carrusel compacto con Hospital CUH -->
+<div class="carrusel" id="carrusel-ubicaciones" style="max-width: 1200px; margin: 32px auto 0 auto;">
+  <button class="carrusel-btn prev carrusel-btn-ubic" onclick="moverCarruselUbicaciones(-1)">&#10094;</button>
+  <div class="carrusel-container" style="display: flex; gap: 24px; justify-content: center; align-items: stretch;">
+    
+    <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex:1; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+      <div style="width:100%; aspect-ratio: 1.5/1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.527269727321!2d-87.20172822578336!3d14.084368886978401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6fa2ba6c2e9a59%3A0x4c72c34df5a1e4b!2sHospital%20CUH!5e0!3m2!1ses!2shn!4v1691798400000!5m2!1ses!2shn" 
+          width="100%" 
+          height="140" 
+          style="border:0; min-width:180px; border-radius:10px;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Hospital CUH - Tegucigalpa</h3>
+    </div>
+
+  </div>
+  <button class="carrusel-btn next carrusel-btn-ubic" onclick="moverCarruselUbicaciones(1)">&#10095;</button>
+</div>
+<script>
+// Carrusel horizontal: muestra todas las ubicaciones a la vez en desktop, solo una en móvil
+function ajustarCarruselUbicaciones() {
+  const container = document.querySelector('#carrusel-ubicaciones .carrusel-container');
+  const slides = document.querySelectorAll('#carrusel-ubicaciones .carrusel-slide');
+  if (window.innerWidth < 700) {
+    slides.forEach((slide, i) => {
+      slide.style.display = 'none';
+    });
+    let carruselIndexUbicaciones = 0;
+    function mostrarSlideUbicaciones(n) {
+      carruselIndexUbicaciones = (n + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.style.display = (i === carruselIndexUbicaciones) ? 'flex' : 'none';
+      });
+    }
+    window.moverCarruselUbicaciones = function(dir) {
+      mostrarSlideUbicaciones(carruselIndexUbicaciones + dir);
+    };
+    mostrarSlideUbicaciones(0);
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'block');
+  } else {
+    slides.forEach(slide => slide.style.display = 'flex');
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'none');
+  }
+}
+window.addEventListener('DOMContentLoaded', ajustarCarruselUbicaciones);
+window.addEventListener('resize', ajustarCarruselUbicaciones);
+const especialidadesInfo = {
+  "Medicina Interna": {
+    desc: "Atención básica, prevención y tratamiento de enfermedades en adultos.",
+    req: "Consulta previa, traer identificación y antecedentes médicos."
+  },
+  "Pediatría": {
+    desc: "Salud infantil desde el nacimiento hasta la adolescencia.",
+    req: "Presentar identificación del menor y acompañante."
+  },
+  "Ginecología Obstetricia": {
+    desc: "Salud integral de la mujer, embarazo y parto.",
+    req: "Cita previa, estudios médicos recientes si aplica."
+  },
+  "Cirugía General": {
+    desc: "Intervenciones quirúrgicas seguras para diversas patologías.",
+    req: "Evaluación prequirúrgica y exámenes médicos previos."
+  },
+  "Cirugía Plástica": {
+    desc: "Cirugía reconstructiva y estética.",
+    req: "Consulta con especialista y plan quirúrgico."
+  },
+  "Infectología": {
+    desc: "Diagnóstico y tratamiento de enfermedades infecciosas.",
+    req: "Consulta médica, exámenes de laboratorio y estudios complementarios."
+  },
+  "Urología": {
+    desc: "Tratamiento de enfermedades del sistema urinario y reproductor masculino.",
+    req: "Evaluación médica y estudios de imagen si aplica."
+  },
+  "Reproducción Humana": {
+    desc: "Centro especializado en reproducción asistida.",
+    req: "Evaluación ginecológica y exámenes de fertilidad."
+  },
+  "Cuidados Paliativos": {
+    desc: "Atención para pacientes con enfermedades graves o terminales.",
+    req: "Historia clínica y acompañamiento familiar."
+  },
+  "Rehabilitación": {
+    desc: "Ayuda a pacientes a recuperar la función física y cognitiva.",
+    req: "Evaluación inicial y plan terapéutico."
+  },
+  "Coloproctología": {
+    desc: "Diagnóstico y tratamiento de enfermedades del colon, recto y ano.",
+    req: "Consulta médica y estudios especializados."
+  },
+  "Genética": {
+    desc: "Estudio y tratamiento de enfermedades hereditarias.",
+    req: "Evaluación genética y antecedentes familiares."
+  }
+};
+// Mostrar post-it bonito sobre la tarjeta al dar clic en Info
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#especialidades .card button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      // Cerrar otros post-its
+      document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+      const card = btn.closest('.card');
+      const title = card.querySelector('h3').textContent.trim();
+      const info = especialidadesInfo[title];
+      const tooltip = card.querySelector('.card-tooltip');
+      if (info && tooltip) {
+        tooltip.innerHTML = `<span class="close-postit" style="position:absolute;top:7px;right:13px;font-size:1.2em;cursor:pointer;font-weight:bold;">&times;</span><b>${info.desc}</b><br><br><span style='font-size:0.98em;'>${info.req}</span>`;
+        tooltip.classList.add('active');
+        // Cerrar al dar clic en la X
+        tooltip.querySelector('.close-postit').onclick = function(ev) {
+          tooltip.classList.remove('active');
+          ev.stopPropagation();
+        };
+      }
+    });
+  });
+  // Cerrar post-it al hacer clic fuera
+  document.addEventListener('click', function(e) {
+    document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+  });
+});
+</script>
+</center>
+  </body>
+
+
+  <section id="especialidades">
+    <h2>Especialidades Médicas</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.KgNRqCgF6aU6SjASaYtr2QAAAA?w=256&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Medicina General">
+        <h3>Medicina Internas</h3>
+        <p>Atención básica y prevención.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="data:image/webp;base64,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" alt="Pediatría">
+        <h3>Pediatría</h3>
+        <p>Salud infantil desde el nacimiento.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.x1tKt-iXdWaeEnwE8M8KjQHaEc?w=270&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Ginecología">
+        <h3>Ginecología Obstetricia</h3>
+        <p>Salud de la mujer y embarazo.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Cardio_surgery_2.jpg" alt="Cirugía">
+        <h3>Cirugía General</h3>
+        <p>Intervenciones quirúrgicas seguras.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.cjt_VkdmDwBeDkiDg-JNfgHaD7?rs=1&pid=ImgDetMain&o=7&rm=3s" alt="Plastica">
+        <h3>Cirugía Plastica</h3>
+        <p>Cirugía reconstructiva como la estetica.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src=https://tse1.mm.bing.net/th/id/OIP.Z6QQQnJa6Lq6KzKe3osmigHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"" alt="Infectologia">
+        <h3>Infectologia</h3>
+        <p>Diagnostico y tratamiento de enfermedades infecciosas.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      
+      <div class="card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.L_166Tfq8x-7KM8or6qVRAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Urologia">
+        <h3>Urologia</h3>
+        <p>Especialidad en enfermedades del sistema urinario.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://concepto.de/wp-content/uploads/2020/03/reproduccion-humana-e1583264852980.jpg" alt="Reproduciion Humana">
+        <h3>Reproduciion Humana</h3>
+        <p>El CUH es el primer centro de Reproducion asistida en Honduras.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/R.063b65a38ee12a59ec983d7303402e1c?rik=WdaH9CGebaPIRA&pid=ImgRaw&r=0" alt="Cuidados Paliativos">
+        <h3>Cuidados Paliativos</h3>
+        <p>ofrece atencion para pacientes con enfermedades graves.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK7uqD0huTRWv-UnCtB52juwn3kOWKxSEveQ&s" alt="Cirugía">
+        <h3>Rehabilitación</h3>
+        <p>Ayuda a pacientes a recuperar la fuincion.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.o-hxk96L0h5u9GIlj9hN3AHaEs?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Coloproctologia">
+        <h3>Coloproctologia</h3>
+        <p>Trata enfermedades del colon.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP._Yw-m8IhWdzF56EeMT24KgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Genetica">
+        <h3>Genetica</h3>
+        <p>Especializa en estudio y tratamiento.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="sedes">
+    <h2>Sedes del CUH</h2>
+    <div class="sede">
+      <h3>Tegucigalpa</h3>
+      <p><strong>Dirección:</strong> Colonia El Prado, Calle Golán, frente a la Toyota, Tegucigalpa, Honduras.</p>
+      <p><strong>Teléfono:</strong> +504 2280-5870</p>
+    </div>
+    <div class="sede">
+      <h3>Comayagüela</h3>
+      <p><strong>Dirección:</strong> Barrio Abajo</p>
+      <p><strong>Teléfono:</strong> (504) 2234-4356</p>
+    </div>
+
+
+    
+    <div class="modal-content">
+    <span class="modal-close">&times;</span>
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+  </div>
+
+  
+  </section> 
+  <footer>
+    <p>&copy; 2025 CUH Honduras</p>
+  </footer>
+  
+</body>
+</html>

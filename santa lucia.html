@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Santa Lucía</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <!-- ENCABEZADO CON MENÚ FUNCIONAL -->
+  <div class="hamb-header">
+    <div class="hamb-logo">santa lucia</div>
+   <button class="btn-3d-inicio" onclick="location.href='index.html'">Inicio</button>
+  </div>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <h1>Hospital Santa Lucía</h1>
+    <p>Atención médica de calidad y compromiso humano.</p>
+  </section>
+
+  <!-- CARRUSEL DE MAPAS -->
+  <div class="carrusel" id="carrusel-ubicaciones" style="max-width: 1200px; margin: 32px auto;">
+    <button class="carrusel-btn prev" id="prevBtn">&#10094;</button>
+    <div class="carrusel-container" id="contenedorSlides" style="display: flex; gap: 24px; justify-content: center; align-items: stretch; overflow: hidden;">
+      <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex: 0 0 auto; padding: 1.1rem 0.7rem;">
+        <iframe src="https://www.google.com/maps?q=Hospital+Santa+Lucía+Centro&output=embed" width="100%" height="140" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+        <h3 style="text-align:center; margin-top:10px;">Sucursal Centro</h3>
+      </div>
+      <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex: 0 0 auto; padding: 1.1rem 0.7rem;">
+        <iframe src="https://www.google.com/maps?q=Hospital+Santa+Lucía+Lomas+del+Guijarro&output=embed" width="100%" height="140" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+        <h3 style="text-align:center; margin-top:10px;">Lomas del Guijarro</h3>
+      </div>
+    </div>
+    <button class="carrusel-btn next" id="nextBtn">&#10095;</button>
+  </div>
+
+ <!-- ESPECIALIDADES -->
+  <section id="especialidades">
+    <h2>Especialidades Médicas</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.N-iaU2gaEfYMyzr_1kEGEAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Medicina General">
+        <h3>Medicina General</h3>
+        <p>Consulta médica integral y atención primaria.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/R.1b2097920f57c78b1cdd1b5e01c74ab3?rik=pkUhy2RO75F%2bhg&riu=http%3a%2f%2fwww.gynemedic.mx%2fwp-content%2fuploads%2f2018%2f08%2finterno2.jpg&ehk=rhdgf%2bBJjG3QzU%2fJHg5VOldFTAEGQnmKigpbfDhUKpQ%3d&risl=&pid=ImgRaw&r=0" alt="Medicina Interna">
+        <h3>Medicina Interna</h3>
+        <p>Diagnóstico y manejo de enfermedades crónicas en adultos.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://d2lcsjo4hzzyvz.cloudfront.net/blog/wp-content/uploads/2024/04/26123423/Pediatria--scaled.jpg" alt="Pediatría">
+        <h3>Pediatría</h3>
+        <p>Cuidado de la salud de niños y adolescentes.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://vitaluna.es/wp-content/uploads/2019/02/ginecologia.jpg" alt="Ginecología">
+        <h3>Ginecología y Obstetricia</h3>
+        <p>Salud femenina y control del embarazo.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.Qyf9OpKSIj7ggMYCZKU20AHaCu?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ortopedia">
+        <h3>Ortopedia</h3>
+        <p>Tratamiento de lesiones y enfermedades del sistema músculo-esquelético.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.31Xy6R1Wz7UZ3KiqBx6NSgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gastroenterología">
+        <h3>Gastroenterología</h3>
+        <p>Diagnóstico y manejo de enfermedades digestivas.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="sedes">
+    <h2>Ubicación y Contacto</h2>
+    <p><strong>Dirección:</strong> Tegucigalpa, Honduras.</p>
+    <p><strong>Teléfono:</strong> +504 2233-1122</p>
+    <p><strong>Correo electrónico:</strong> contacto@santalucia.hn</p>
+    <p><strong>Horario de atención:</strong> Lunes a Viernes de 7:00 a.m. a 5:00 p.m.</p>
+    <p><strong>Redes sociales:</strong> Facebook, Instagram y Twitter.</p>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>&copy; 2025 Santa Lucía</p>
+  </footer>
+
+
+
+  <script>
+  const especialidadesInfo = {
+    "Medicina General": {
+      desc: "Consulta médica integral y atención primaria.",
+      req: "Presentar tarjeta de identidad y ficha médica si tiene."
+    },
+    "Medicina Interna": {
+      desc: "Diagnóstico y manejo de enfermedades crónicas en adultos.",
+      req: "Requiere historial médico y exámenes recientes."
+    },
+    "Pediatría": {
+      desc: "Cuidado de la salud de niños y adolescentes.",
+      req: "Debe acudir con un adulto responsable. Llevar carnet de vacunas."
+    },
+    "Ginecología y Obstetricia": {
+      desc: "Salud femenina y control del embarazo.",
+      req: "Cita previa, controles prenatales y resultados de laboratorio."
+    },
+    "Ortopedia": {
+      desc: "Tratamiento de lesiones y enfermedades del sistema músculo-esquelético.",
+      req: "Radiografías u otros estudios de imagen si están disponibles."
+    },
+    "Gastroenterología": {
+      desc: "Diagnóstico y manejo de enfermedades digestivas.",
+      req: "Ayuno previo si lo indica el médico. Llevar estudios anteriores."
+    }
+  };
+
+  // Mostrar post-it bonito sobre la tarjeta al dar clic en Info
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#especialidades .card button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      // Cerrar otros post-its
+      document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+      const card = btn.closest('.card');
+      const title = card.querySelector('h3').textContent.trim();
+      const info = especialidadesInfo[title];
+      const tooltip = card.querySelector('.card-tooltip');
+      if (info && tooltip) {
+        tooltip.innerHTML = `<span class="close-postit" style="position:absolute;top:7px;right:13px;font-size:1.2em;cursor:pointer;font-weight:bold;">&times;</span><b>${info.desc}</b><br><br><span style='font-size:0.98em;'>${info.req}</span>`;
+        tooltip.classList.add('active');
+        // Cerrar al dar clic en la X
+        tooltip.querySelector('.close-postit').onclick = function(ev) {
+          tooltip.classList.remove('active');
+          ev.stopPropagation();
+        };
+      }
+    });
+  });
+  // Cerrar post-it al hacer clic fuera
+  document.addEventListener('click', function(e) {
+    document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+  });
+});
+</script>
+
+</body>
+</html>

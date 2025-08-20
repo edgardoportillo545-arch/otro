@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFATIL PRIVADO Honduras</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  
+</head>
+<body>
+  <div class="hamb-header">
+    <div class="hamb-logo">INFANTIL PRIVADO</div>
+    <button class="btn-3d-inicio" onclick="location.href='index.html'">Inicio</button>
+  </div>
+  <section id="inicio" class="hero">
+    <h1>Hospital Infantil Privado</h1>
+    <p>Atención médica de calidad al servicio de Honduras</p>
+  </section>
+
+  <!-- Carrusel compacto con Hospital INFANTI -->
+<div class="carrusel" id="carrusel-ubicaciones" style="max-width: 1200px; margin: 32px auto 0 auto;">
+  <button class="carrusel-btn prev carrusel-btn-ubic" onclick="moverCarruselUbicaciones(-1)">&#10094;</button>
+  <div class="carrusel-container" style="display: flex; gap: 24px; justify-content: center; align-items: stretch;">
+
+    <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex:1; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+      <div style="width:100%; aspect-ratio: 1.5/1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.095502289453!2d-87.22123268465402!3d14.109777275436058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6fa0ca05a72a3d%3A0xb11e76363dc1e777!2sHospital%20Infantil%20Mario%20Ramirez!5e0!3m2!1ses!2shn!4v1691805600000!5m2!1ses!2shn" 
+          width="100%" 
+          height="140" 
+          style="border:0; min-width:180px; border-radius:10px;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Hospital Infantil Mario Ramírez - Tegucigalpa</h3>
+    </div>
+
+  </div>
+  <button class="carrusel-btn next carrusel-btn-ubic" onclick="moverCarruselUbicaciones(1)">&#10095;</button>
+</div>
+
+<script>
+// Carrusel horizontal: muestra todas las ubicaciones a la vez en desktop, solo una en móvil
+function ajustarCarruselUbicaciones() {
+  const container = document.querySelector('#carrusel-ubicaciones .carrusel-container');
+  const slides = document.querySelectorAll('#carrusel-ubicaciones .carrusel-slide');
+  if (window.innerWidth < 700) {
+    slides.forEach((slide, i) => {
+      slide.style.display = 'none';
+    });
+    let carruselIndexUbicaciones = 0;
+    function mostrarSlideUbicaciones(n) {
+      carruselIndexUbicaciones = (n + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.style.display = (i === carruselIndexUbicaciones) ? 'flex' : 'none';
+      });
+    }
+    window.moverCarruselUbicaciones = function(dir) {
+      mostrarSlideUbicaciones(carruselIndexUbicaciones + dir);
+    };
+    mostrarSlideUbicaciones(0);
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'block');
+  } else {
+    slides.forEach(slide => slide.style.display = 'flex');
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'none');
+  }
+}
+window.addEventListener('DOMContentLoaded', ajustarCarruselUbicaciones);
+window.addEventListener('resize', ajustarCarruselUbicaciones);
+
+const especialidadesInfo = {
+  "Pediatría general": {
+    desc: "Atención médica de bebés, niños y adolescentes.",
+    req: "Presentar identificación del menor y acompañante."
+  },
+  "Neonatología": {
+    desc: "Cuidado especializado de recién nacidos, especialmente prematuros o con condiciones médicas.",
+    req: "Evaluación médica y seguimiento especializado."
+  },
+  "Cirugía Pediátrica": {
+    desc: "Operaciones en niños para corregir malformaciones, traumas o enfermedades.",
+    req: "Consulta previa y estudios médicos."
+  },
+  "Pediatría de subespecialidades": {
+    desc: "Incluye neumología pediátrica, cardiología pediátrica, alergología e inmunología pediátrica, entre otras.",
+    req: "Derivación y estudios específicos según el caso."
+  },
+  "Ginecología y Obstetricia": {
+    desc: "Control de embarazo, atención del parto y diagnóstico/tratamiento de enfermedades del aparato reproductor femenino.",
+    req: "Cita previa y estudios médicos recientes."
+  },
+  "Cuidado Materno-Neonatal": {
+    desc: "Atención integrada madre-hijo en partos, salas de prematurez e incubadoras para recién nacidos.",
+    req: "Control prenatal y seguimiento hospitalario."
+  },
+  "Emergencias pediátricas y maternales": {
+    desc: "Servicio de urgencias 24 horas para niños, madres y pacientes adultos.",
+    req: "Acceso directo a urgencias, sin cita."
+  },
+  "Hospitalización pediátrica y materna": {
+    desc: "Cuidado médico diurno o con internación en más de 200 camas disponibles en el bloque materno-infantil.",
+    req: "Admisión hospitalaria según necesidad médica."
+  },
+  "Laboratorio clínico y Banco de sangre": {
+    desc: "Pruebas de laboratorio, transfusiones y apoyo diagnóstico.",
+    req: "Orden médica para pruebas y procedimientos."
+  },
+  "Imagenología": {
+    desc: "Rayos X, ultrasonidos, laboratorio de patología; apoyo para diagnóstico tanto materno como infantil.",
+    req: "Referencias médicas y preparación previa."
+  },
+  "Farmacia y Esterilización": {
+    desc: "Suministro de medicamentos y control de procesos de esterilidad médica.",
+    req: "Receta médica y control de inventario."
+  },
+  "Odontopediatría": {
+    desc: "Atención dental especializada para niños dentro del hospital.",
+    req: "Cita previa y evaluación odontológica."
+  },
+  "Nutrición infantil": {
+    desc: "Programas de alimentación y apoyo nutricional en bebés y menores.",
+    req: "Evaluación nutricional y seguimiento."
+  }
+};
+
+// Mostrar post-it bonito sobre la tarjeta al dar clic en Info
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#especialidades .card button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      // Cerrar otros post-its
+      document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+      const card = btn.closest('.card');
+      const title = card.querySelector('h3').textContent.trim();
+      const info = especialidadesInfo[title];
+      const tooltip = card.querySelector('.card-tooltip');
+      if (info && tooltip) {
+        tooltip.innerHTML = `<span class="close-postit" style="position:absolute;top:7px;right:13px;font-size:1.2em;cursor:pointer;font-weight:bold;">&times;</span><b>${info.desc}</b><br><br><span style='font-size:0.98em;'>${info.req}</span>`;
+        tooltip.classList.add('active');
+        // Cerrar al dar clic en la X
+        tooltip.querySelector('.close-postit').onclick = function(ev) {
+          tooltip.classList.remove('active');
+          ev.stopPropagation();
+        };
+      }
+    });
+  });
+  // Cerrar post-it al hacer clic fuera
+  document.addEventListener('click', function(e) {
+    document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+  });
+});
+</script>
+
+
+  <section id="especialidades">
+    <h2>Especialidades Médicas</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.KgNRqCgF6aU6SjASaYtr2QAAAA?w=256&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Medicina General">
+        <h3>Pediatría general</h3>
+        <p>Atención médica de bebés, niños y adolescentes.</p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo10CBfkjw8pW4_EVQ_mMXCtWuyLmcI5QREg&s" alt="Pediatría">
+        <h3>Neonatología</h3>
+        <p>Cuidado especializado de recién nacidos especialmente prematuros o con condiciones médicas. </p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgxW7qVPW2pyD_Q4AFGNRX3TW4GM1ZKJ8z-w&s" alt="Ginecología">
+        <h3>Cirugía Pediátrica</h3>
+        <p>Operaciones en niños para corregir malformaciones, traumas o enfermedades. </p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIe0feFetFbbmEhWUUAXhqxhggUEGCNWFajg&s" alt="Cirugía">
+        <h3>Pediatría de subespecialidades</h3>
+        <p>Incluye áreas como neumología pediátrica, cardiología pediátrica, alergología e inmunología pediátrica, entre otras.</p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://static.wixstatic.com/media/edda30_17f4fd172a6c49ec94a5b14635afee93~mv2.png/v1/fill/w_568,h_378,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/edda30_17f4fd172a6c49ec94a5b14635afee93~mv2.png" alt="Laboratorio">
+        <h3>Ginecología y Obstetricia</h3>
+        <p>Control de embarazo, atención del parto y diagnóstico/tratamiento de enfermedades del aparato reproductor femenino</p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPNN-TpeIgxZ3dsaJ1QMccXl7oYR1BLt4AOA&s" alt="Odontología">
+        <h3>Cuidado Materno-Neonatal</h3>
+        <p>Atención integrada madre-hijo en partos, salas de prematurez e incubadoras para recién nacidos..</p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://cemedip.com/wp-content/uploads/2024/07/Informacion-Curso-Controversias-pediatricas.jpg" alt="Odontología">
+        <h3>Emergencias pediátricas y maternales</h3>
+        <p>Servicio de urgencias 24 horas para niños, madres y pacientes adultos.</p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMmne3y4Z8IQPcpKN5jtOU5Pz4OU4wdN0rQw&s" alt="Odontología">
+        <h3>Hospitalización pediátrica y materna</h3>
+        <p>Cuidado médico diurno o con internación en más de 200 camas disponibles en el bloque materno-infantil. </p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+  
+      
+      
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSENfOM5DQjdxl3JZskxmwzQX_w3CncRsGIIw&s" alt="Cirugía">
+        <h3>Laboratorio clínico y Banco de sangre</h3>
+        <p>Pruebas de laboratorio, transfusiones y apoyo diagnóstico</p>
+        <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://cionoticias.tv/wp-content/uploads/2023/11/Radiologia.jpg" alt="Cirugía">
+        <h3>Imagenología</h3>
+        <p>Rayos X, ultrasonidos, laboratorio de patología; apoyo para diagnóstico tanto materno como infantil.</p>
+       <button>Info</button>
+          <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwSjRgiYfoEEwEnirSNL_sItjkAKqqLdUKxg&s" alt="Cirugía">
+        <h3>Farmacia y Esterilización</h3>
+        <p>Suministro de medicamentos y control de procesos de esterilidad médica.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoZILbrBGANFrnWxHJva96HYAUmmoDB1B43g&s" alt="Cirugía">
+        <h3>Odontopediatría</h3>
+        <p>Atención dental especializada para niños dentro del hospital.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcaavIHAREvGYlt6hkYPj1uud5xXkgqV-ArQ&s" alt="Cirugía">
+        <h3>Nutrición infantil</h3>
+        <p>Programas de alimentación y apoyo nutricional en bebés y menores..</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="sedes">
+    <h2>Sedes del INFANTIL PRIVADO</h2>
+    <div class="sede">
+      <h3>Tegucigalpa</h3>
+      <p><strong>Dirección:</strong> Col. Kennedy</p>
+      <p><strong>Teléfono:</strong> (504) 2232-2060</p>
+    </div>
+    
+  </section>
+  <footer>
+    
+    <p>&copy; 2025 INFATIL.P Honduras</p>
+  </footer>
+  
+</body>
+</html>

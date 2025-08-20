@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Medicasa</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+
+</head>
+<body>
+  <!-- Encabezado con menú hamburguesa -->
+  <div class="hamb-header">
+    <div class="hamb-logo">medicasa</div>
+   <button class="btn-3d-inicio" onclick="location.href='index.html'">Inicio</button>
+  </div>
+
+  <!-- Sección inicio -->
+  <section id="inicio" class="hero">
+    <h1>Hospital Medicasa</h1>
+    <p>Atención médica integral con tecnología de vanguardia</p>
+  </section>
+
+  <!-- Carrusel compacto de ubicaciones Hospital Medicasa -->
+  <div class="carrusel" id="carrusel-ubicaciones" style="max-width: 1200px; margin: 32px auto 0 auto;">
+    <button class="carrusel-btn prev" id="prevBtn">&#10094;</button>
+    <div class="carrusel-container" id="contenedorSlides" style="display: flex; gap: 24px; justify-content: center; align-items: stretch; overflow: hidden;">
+      <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex: 0 0 auto; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+        <div style="width:100%; aspect-ratio: 1.5 / 1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+          <iframe src="https://www.google.com/maps?q=Hospital+Medicasa+Sucursal+Centro&output=embed" width="100%" height="140" style="border:0; min-width:180px; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Medicasa Sucursal Centro</h3>
+      </div>
+      <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex: 0 0 auto; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+        <div style="width:100%; aspect-ratio: 1.5 / 1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+          <iframe src="https://www.google.com/maps?q=Hospital+Medicasa+Sucursal+Kennedy&output=embed" width="100%" height="140" style="border:0; min-width:180px; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Medicasa Sucursal Kennedy</h3>
+      </div>
+      <div class="carrusel-slide card" style="min-width: 260px; max-width: 300px; flex: 0 0 auto; padding: 1.1rem 0.7rem; display: flex; flex-direction: column; align-items: center;">
+        <div style="width:100%; aspect-ratio: 1.5 / 1; min-height: 140px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #0001; background: #fff;">
+          <iframe src="https://www.google.com/maps?q=Hospital+Medicasa+Sucursal+Flor+del+Campo&output=embed" width="100%" height="140" style="border:0; min-width:180px; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <h3 style="margin: 0.7rem 0 0.4rem 0; color: #ffffff; font-size: 1.08em;">Medicasa Flor del Campo</h3>
+      </div>
+    </div>
+    <button class="carrusel-btn next" id="nextBtn">&#10095;</button>
+  </div>
+
+   <script>
+// Carrusel horizontal: muestra todas las ubicaciones a la vez en desktop, solo una en móvil
+function ajustarCarruselUbicaciones() {
+  const container = document.querySelector('#carrusel-ubicaciones .carrusel-container');
+  const slides = document.querySelectorAll('#carrusel-ubicaciones .carrusel-slide');
+  if (window.innerWidth < 700) {
+    slides.forEach((slide, i) => {
+      slide.style.display = 'none';
+    });
+    let carruselIndexUbicaciones = 0;
+    function mostrarSlideUbicaciones(n) {
+      carruselIndexUbicaciones = (n + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.style.display = (i === carruselIndexUbicaciones) ? 'flex' : 'none';
+      });
+    }
+    window.moverCarruselUbicaciones = function(dir) {
+      mostrarSlideUbicaciones(carruselIndexUbicaciones + dir);
+    };
+    mostrarSlideUbicaciones(0);
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'block');
+  } else {
+    slides.forEach(slide => slide.style.display = 'flex');
+    document.querySelectorAll('.carrusel-btn-ubic').forEach(btn => btn.style.display = 'none');
+  }
+}
+window.addEventListener('DOMContentLoaded', ajustarCarruselUbicaciones);
+window.addEventListener('resize', ajustarCarruselUbicaciones);
+
+
+  // Mostrar post-it bonito sobre la tarjeta al dar clic en Info
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('#especialidades .card button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      // Cerrar otros post-its
+      document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+      const card = btn.closest('.card');
+      const title = card.querySelector('h3').textContent.trim();
+      const info = especialidadesInfo[title];
+      const tooltip = card.querySelector('.card-tooltip');
+      if (info && tooltip) {
+        tooltip.innerHTML = `<span class="close-postit" style="position:absolute;top:7px;right:13px;font-size:1.2em;cursor:pointer;font-weight:bold;">&times;</span><b>${info.desc}</b><br><br><span style='font-size:0.98em;'>${info.req}</span>`;
+        tooltip.classList.add('active');
+        // Cerrar al dar clic en la X
+        tooltip.querySelector('.close-postit').onclick = function(ev) {
+          tooltip.classList.remove('active');
+          ev.stopPropagation();
+        };
+      }
+    });
+  });
+  // Cerrar post-it al hacer clic fuera
+  document.addEventListener('click', function(e) {
+    document.querySelectorAll('.card-tooltip').forEach(tip => tip.classList.remove('active'));
+  });
+});
+</script>
+
+  <!-- Sección especialidades -->
+  <section id="especialidades">
+    <h2>Especialidades Médicas</h2>
+    <div class="grid-cards">
+
+      <div class="card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.uKtqFt9HPYce0co11cdK9QHaEc?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Anestesiología" />
+        <h3>Anestesiología</h3>
+        <p>Control del dolor y cuidados anestésicos en procedimientos quirúrgicos.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://clinicajaca.com/wp-content/uploads/2022/03/shutterstock_683108077-scaled.jpg" alt="Oftalmología" />
+        <h3>Oftalmología</h3>
+        <p>Prevención y tratamiento de enfermedades oculares.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://www.hospitalserenadelmar.com/sites/default/files/imagenes/terminos/chsm_especialidades_Otorrinolaringolog%C3%ADa.jpg" alt="Otorrinolaringología" />
+        <h3>Otorrinolaringología</h3>
+        <p>Atención de oído, nariz y garganta.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://vascusalud.com.pe/wp-content/uploads/2022/11/endocrinologia.jpg" alt="Endocrinología" />
+        <h3>Endocrinología</h3>
+        <p>Trastornos hormonales y enfermedades metabólicas.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/R.8fd2f5c67ac1bc9c31c150df09c3a4dc?rik=%2fZaDGBnOFNpz3A&pid=ImgRaw&r=0" alt="Odontología" />
+        <h3>Odontología</h3>
+        <p>Salud bucal integral y tratamientos dentales especializados.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.PYBW-iN1e61dN0e-cQ5NcgHaEM?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Neurología" />
+        <h3>Neurología</h3>
+        <p>Diagnóstico de enfermedades del sistema nervioso.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://www.clinicapyc.com/wp-content/uploads/2018/05/psiquatria1-1024x683.jpg" alt="Psiquiatría" />
+        <h3>Psiquiatría</h3>
+        <p>Salud mental y tratamiento de trastornos emocionales.</p>
+        <button>Info</button>
+         <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/R.6ae45ee844c38a0e94068cc38b21f5ae?rik=7L%2b1Dxj%2fvEkuuA&pid=ImgRaw&r=0" alt="Neonatología" />
+        <h3>Neonatología</h3>
+        <p>Cuidado especializado de recién nacidos.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/R.927a0c092c60c1a745cf9b5d607cf98f?rik=mBVUuLDbFf%2bCmw&pid=ImgRaw&r=0" alt="Dermatología" />
+        <h3>Dermatología</h3>
+        <p>Diagnóstico y tratamiento de enfermedades de la piel.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.uPtHjA6qX1i_5eK5z9anMgHaEJ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Nefrología" />
+        <h3>Nefrología</h3>
+        <p>Atención integral de enfermedades renales.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+      <div class="card">
+        <img src="https://centromedicoabc.com/wp-content/uploads/2023/01/traumatologia-ortopedia.jpg" alt="Ortopedia y Traumatología" />
+        <h3>Ortopedia y Traumatología</h3>
+        <p>Tratamiento de lesiones óseas y musculares.</p>
+        <button>Info</button>
+           <div class="card-tooltip"></div>
+      </div>
+    </div>
+  </section>
+
+      <!-- Aquí irían las cards, ya las tienes definidas en tu código anterior -->
+    </div>
+  </section>
+  <!-- Sección ubicación y contacto -->
+  <section id="sedes">
+    <h2>Ubicación y Contacto</h2>
+    <p><strong>Dirección:</strong> Colonia Palmira, Tegucigalpa, Honduras.</p>
+    <p><strong>Teléfono:</strong> +504 2234-5678</p>
+    <p><strong>Correo electrónico:</strong> info@medicasa.hn</p>
+    <p><strong>Horario de atención:</strong> Lunes a Domingo, 24 horas.</p>
+    <p><strong>Redes sociales:</strong> Facebook, Instagram, Twitter.</p>
+  </section>
+
+  <!-- Pie de página -->
+  <footer>
+    <p>&copy; medicasa</p>
+  </footer>
+    <script src="CSS/script.js" defer></script>
+
+  <!-- Script menú hamburguesa -->
+  <script src="CSS/script.js" defer></script>
+
+<script>
+  const especialidadesInfo = {
+    "Anestesiología": {
+      desc: "Control del dolor y cuidados anestésicos en procedimientos quirúrgicos.",
+      req: "Presentar historia clínica y evaluación preoperatoria."
+    },
+    "Oftalmología": {
+      desc: "Prevención y tratamiento de enfermedades oculares.",
+      req: "Llevar receta anterior (si aplica) y ficha médica."
+    },
+    "Otorrinolaringología": {
+      desc: "Atención de oído, nariz y garganta.",
+      req: "Presentar orden médica o síntoma principal detallado."
+    },
+    "Endocrinología": {
+      desc: "Trastornos hormonales y enfermedades metabólicas.",
+      req: "Traer análisis clínicos recientes y ficha médica."
+    },
+    "Odontología": {
+      desc: "Salud bucal integral y tratamientos dentales especializados.",
+      req: "Cita previa y control de higiene bucal reciente."
+    },
+    "Neurología": {
+      desc: "Diagnóstico de enfermedades del sistema nervioso.",
+      req: "Requiere estudios previos y evaluación médica inicial."
+    },
+    "Psiquiatría": {
+      desc: "Salud mental y tratamiento de trastornos emocionales.",
+      req: "Cita previa obligatoria y ficha médica completa."
+    },
+    "Neonatología": {
+      desc: "Cuidado especializado de recién nacidos.",
+      req: "Requiere referencia pediátrica y carnet del recién nacido."
+    },
+    "Dermatología": {
+      desc: "Diagnóstico y tratamiento de enfermedades de la piel.",
+      req: "Cita previa y evitar uso de cremas antes de consulta."
+    },
+    "Nefrología": {
+      desc: "Atención integral de enfermedades renales.",
+      req: "Traer exámenes de función renal recientes."
+    },
+    "Ortopedia y Traumatología": {
+      desc: "Tratamiento de lesiones óseas y musculares.",
+      req: "Llevar radiografías, estudios previos y ficha médica."
+    }
+  };
+
+  </script>
+</body>
+</html>
